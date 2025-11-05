@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Neha</title>
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+  background: linear-gradient(135deg,#ff0099,#6600ff);
+  color: white;
+  text-align: center;
+}
+
+/* Force full viewport height on mobile */
+body {
+  height: 100dvh; /* ✅ new CSS unit for mobile full height */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+/* Common animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes pulse {
+  50% { transform: scale(1.08); }
+}
+@keyframes floatUp {
+  from { transform: translateY(0); }
+  to { transform: translateY(-900px); }
+}
+@keyframes fallDown {
+  from { transform: translateY(-20vh); }
+  to { transform: translateY(110vh); }
+}
+@keyframes glow {
+  from { box-shadow: 0 0 10px #fff; }
+  to { box-shadow: 0 0 35px #ffeb3b; }
+}
+
+/* Page 1 */
+#page1 {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg,#ff0099,#6600ff);
+  animation: fadeIn 1.2s ease;
+}
+
+h1 {
+  font-size: 42px;
+  margin-bottom: 25px;
+  text-shadow: 0 0 15px #fff;
+}
+
+.photo {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  background-image: url('https://i.ibb.co/mC3cXzky/IMG-20250814-WA0044.jpg'); /* ✅ apni image link yahan do */
+  background-size: cover;
+  background-position: center;
+  animation: glow 2s infinite alternate;
+  margin-bottom: 25px;
+}
+
+button {
+  padding: 14px 40px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  background: #ffeb3b;
+  color: #8b2cff;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 0 15px #fff;
+  animation: pulse 1.8s infinite;
+}
+button:active {
+  transform: scale(0.95);
+}
+
+/* Page 2 */
+#page2 {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg,#8b2cff,#ff0099);
+  overflow: hidden;
+  animation: fadeIn 1s ease;
+}
+
+.heading {
+  font-size: 40px;
+  margin-top: 40px;
+  text-shadow: 0 0 20px #fff;
+}
+
+.card {
+  width: 80%;
+  margin: 15px auto;
+  padding: 14px;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(6px);
+  font-size: 20px;
+  animation: fadeIn 1s ease;
+}
+
+.footer {
+  margin-top: 20px;
+  opacity: 0.8;
+}
+
+/* Balloons + Confetti */
+.balloon {
+  position: absolute;
+  bottom: -100px;
+  font-size: 38px;
+  animation: floatUp 7s infinite linear;
+}
+.confetti {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  animation: fallDown 4s infinite linear;
+}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1">
+  <h1>🎉 Happy Birthday MisS Neha ji meri taraf se aapke liye🎂</h1>
+  <div class="photo"></div>
+  <button onclick="gotoPage()">Start Celebration 🎊</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2">
+  <div class="heading">Happy Birthday, miss Neha Ji💗</div>
+<div class="card">Happy Birthday! Enjoy your day my friend.A million birthday wishes to youMay your birthday be as awesome as you are.wishing you many many happy returns of the dayOn your birthday I wish you success and endless happiness.</div>
+  <div class="card">Tere janam din par yeh dua hai meri,
+Teri har khushi ho zindagi teri.
+Tere labon pe hamesha muskaan rahe,
+Khuda kare tu sada meri jaan rahe. 💐
+</div>
+  <div class="card">Aaj phir se wo din aaya hai,
+Jisme tu duniya mein chhaya hai.
+Har pal tera khubsurat ho,
+Jo dil mein aaye sab kuch paaya hai. 🎉</div>
+  <div class="card">Cake bhi sharma jaaye,
+Dekh teri mithaas ke aage.
+Janamdin mubarak meri jaan,
+Tu lagti hai sabse alag andaz ke saath! 🎂✨</div>
+  <div class="card">Aasmaan ke taare tujhe dekh kar muskaate hain,
+Chand bhi tujhe dekh jal jaata hai.
+Tu itni khoobsurat hai mere yaar,
+Birthday pe sab tujhe dekh kar fida jaate hain! 💫
+</div>
+
+  <div class="footer">Made with ❤️ only for you, Neha ji </div>
+
+  <audio id="song" src="Ve Kamleya-(Mr-Jat.in).mp3"></audio>
+</div>
+
+<script>
+// Balloons
+for(let i=0;i<15;i++){
+  let b=document.createElement("div");
+  b.innerHTML="🎈❤️";
+  b.className="balloon";
+  b.style.left=Math.random()*90+"%";
+  b.style.animationDuration=(5+Math.random()*3)+"s";
+  document.body.appendChild(b);
+}
+
+// Confetti
+const colors=["yellow","pink","blue","white"];
+for(let i=0;i<40;i++){
+  let c=document.createElement("div");
+  c.className="confetti";
+  c.style.left=Math.random()*100+"%";
+  c.style.background=colors[Math.floor(Math.random()*colors.length)];
+  c.style.animationDuration=(2+Math.random()*3)+"s";
+  document.body.appendChild(c);
+}
+
+// ✅ Fix: Fullscreen page change with song
+function gotoPage(){
+  document.getElementById("page1").style.display="none";
+  document.getElementById("page2").style.display="block";
+  document.getElementById("song").play();
+
+  // extra confetti for page 2
+  const colors2=["#ff6ec7","#ffbdf4","#ffffff","#ffc6ff"];
+  for(let i=0;i<50;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"%";
+    c.style.background=colors2[Math.floor(Math.random()*colors2.length)];
+    c.style.animationDuration=(2+Math.random()*3)+"s";
+    document.body.appendChild(c);
+  }
+}
+</script>
+
+</body>
+</html>
+  
+  
